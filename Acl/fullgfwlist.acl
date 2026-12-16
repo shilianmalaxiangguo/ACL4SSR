@@ -16,10 +16,6 @@
 [proxy_list]
 
 # GFWList
-(^|\.)*.pimg.tw$
-(^|\.)*.sf.net$
-(^|\.)*.tuzaijidi.com$
-(^|\.)*.wordpress.com$
 (^|\.)*2.bahamut.com.tw$
 (^|\.)000webhost.com$
 (^|\.)0rz.tw$
@@ -154,6 +150,7 @@
 (^|\.)agro.hk$
 (^|\.)ai.dev$
 (^|\.)ai.studio$
+(^|\.)aicu.cc$
 (^|\.)aidc.com.tw$
 (^|\.)aihub.top$
 (^|\.)aiosearch.com$
@@ -566,6 +563,7 @@
 (^|\.)businessinsider.com$
 (^|\.)businesstoday.com.tw$
 (^|\.)busu.org$
+(^|\.)buygpt.pro$
 (^|\.)buzzorange.com$
 (^|\.)buzzsprout.com$
 (^|\.)bvpn.com$
@@ -785,7 +783,9 @@
 (^|\.)cmcn.org$
 (^|\.)cmegroup.com$
 (^|\.)cmi.org.tw$
+(^|\.)cmmedia.com.tw$
 (^|\.)cmoinc.org$
+(^|\.)cmoney.tw$
 (^|\.)cms.gov$
 (^|\.)cmule.com$
 (^|\.)cmx.im$
@@ -800,6 +800,7 @@
 (^|\.)cnd.org$
 (^|\.)cnnews.chosun.com$
 (^|\.)cnpolitics.org$
+(^|\.)cnyes.com$
 (^|\.)co.ng.mil$
 (^|\.)coat.co.jp$
 (^|\.)cobinhood.com$
@@ -808,6 +809,7 @@
 (^|\.)codeskulptor.org$
 (^|\.)cofacts.tw$
 (^|\.)coffeemanga.to$
+(^|\.)cohere.com$
 (^|\.)coinbase.com$
 (^|\.)coinbene.com$
 (^|\.)coinex.com$
@@ -918,6 +920,7 @@
 (^|\.)daliulian.org$
 (^|\.)danbooru.donmai.us$
 (^|\.)danke4china.net$
+(^|\.)danmakus.com$
 (^|\.)darmau.co$
 (^|\.)darpa.mil$
 (^|\.)darrenliuwei.com$
@@ -1043,6 +1046,7 @@
 (^|\.)dtiblog.com$
 (^|\.)dtic.mil$
 (^|\.)dubox.com$
+(^|\.)duck.ai$
 (^|\.)duck.com$
 (^|\.)duckduckgo.com$
 (^|\.)duckmylife.com$
@@ -1068,6 +1072,7 @@
 (^|\.)e-gold.com$
 (^|\.)e-hentai.org$
 (^|\.)e-hentaidb.com$
+(^|\.)e-info.org.tw$
 (^|\.)e-zone.com.hk$
 (^|\.)e123.hk$
 (^|\.)e621.net$
@@ -1394,9 +1399,9 @@
 (^|\.)gabocorp.com$
 (^|\.)gagaoolala.com$
 (^|\.)galenwu.com$
-(^|\.)game735.com$
 (^|\.)gamer.com.tw$
 (^|\.)gamez.com.tw$
+(^|\.)gamma.app$
 (^|\.)ganjing.com$
 (^|\.)ganjingworld.com$
 (^|\.)gaoming.net$
@@ -1772,6 +1777,7 @@
 (^|\.)greatfire.us7.list-manage.com$
 (^|\.)greatfirevpn.com$
 (^|\.)greatfirewallofchina.org$
+(^|\.)greenbean.media$
 (^|\.)greenpeace.org$
 (^|\.)greenvpn.net$
 (^|\.)grindr.com$
@@ -1871,13 +1877,16 @@
 (^|\.)hkanews.wordpress.com$
 (^|\.)hkbookcity.com$
 (^|\.)hkchronicles.com$
+(^|\.)hkcitycreation.com$
 (^|\.)hkcnews.com$
 (^|\.)hkcoc.com$
 (^|\.)hkcoc.weather.com.hk$
+(^|\.)hkcourtnews.com$
 (^|\.)hkdc.us$
 (^|\.)hkej.com$
 (^|\.)hket.com$
 (^|\.)hkfaa.com$
+(^|\.)hkfeature.com$
 (^|\.)hkgalden.com$
 (^|\.)hkgolden.com$
 (^|\.)hkgpao.com$
@@ -2288,6 +2297,7 @@
 (^|\.)library.usc.cuhk.edu.hk$
 (^|\.)libredd.it$
 (^|\.)lifemiles.com$
+(^|\.)lifesitenews.com$
 (^|\.)lighten.org.tw$
 (^|\.)lighti.me$
 (^|\.)lightnovel.cn$
@@ -2296,6 +2306,7 @@
 (^|\.)lihkg.com$
 (^|\.)like.com$
 (^|\.)lilaoshibushinilaoshi.com$
+(^|\.)limedia.tw$
 (^|\.)line-apps.com$
 (^|\.)line-scdn.net$
 (^|\.)line.me$
@@ -2392,6 +2403,7 @@
 (^|\.)marxists.org$
 (^|\.)mas.to$
 (^|\.)mash.to$
+(^|\.)master-insight.com$
 (^|\.)mastodon.cloud$
 (^|\.)mastodon.host$
 (^|\.)mastodon.online$
@@ -2407,6 +2419,7 @@
 (^|\.)matters.town$
 (^|\.)matthewdgreen.wordpress.com$
 (^|\.)mattwilcox.net$
+(^|\.)mc.yandex.ru$
 (^|\.)mcadforums.com$
 (^|\.)mcaf.ee$
 (^|\.)mceindex.com$
@@ -2528,6 +2541,7 @@
 (^|\.)mondex.org$
 (^|\.)money-link.com.tw$
 (^|\.)moneydj.com$
+(^|\.)moneynet.com.tw$
 (^|\.)monica.im$
 (^|\.)monitorchina.org$
 (^|\.)monlamit.org$
@@ -2568,6 +2582,7 @@
 (^|\.)muzi.net$
 (^|\.)muzu.tv$
 (^|\.)mvg.jp$
+(^|\.)my-formosa.com.tw$
 (^|\.)my-private-network.co.uk$
 (^|\.)my.pcloud.com$
 (^|\.)myaudiocast.com$
@@ -2651,6 +2666,7 @@
 (^|\.)newthuhole.com$
 (^|\.)newyorker.com$
 (^|\.)nexon.com$
+(^|\.)nextapple.com$
 (^|\.)nextdigital.com.hk$
 (^|\.)nexton-net.jp$
 (^|\.)nexttv.com.tw$
@@ -2847,6 +2863,7 @@
 (^|\.)parsevideo.com$
 (^|\.)partnerstack.xyz$
 (^|\.)passion.com$
+(^|\.)passiontimes.hk$
 (^|\.)paste.ee$
 (^|\.)pastie.org$
 (^|\.)patreon.com$
@@ -2894,6 +2911,7 @@
 (^|\.)picsart.com$
 (^|\.)picuki.com$
 (^|\.)pigav.com$
+(^|\.)pimg.tw$
 (^|\.)pin-cong.com$
 (^|\.)pin6.com$
 (^|\.)pincong.rocks$
@@ -3024,6 +3042,7 @@
 (^|\.)pubu.com.tw$
 (^|\.)puffinbrowser.com$
 (^|\.)pullfolio.co$
+(^|\.)pulsehknews.com$
 (^|\.)pure18.com$
 (^|\.)pureconcepts.net$
 (^|\.)pureinsight.org$
@@ -3035,6 +3054,7 @@
 (^|\.)pximg.net$
 (^|\.)python.com.tw$
 (^|\.)qbittorrent.org$
+(^|\.)qgcmz.com$
 (^|\.)qgirl.com.tw$
 (^|\.)qi-gong.me$
 (^|\.)qianbai.tw$
@@ -3242,6 +3262,7 @@
 (^|\.)sex3.com$
 (^|\.)sex8.cc$
 (^|\.)sexinsex.net$
+(^|\.)sf.net$
 (^|\.)sfshibao.com$
 (^|\.)sftuk.org$
 (^|\.)sgqt0j.launches.appsflyersdk.com$
@@ -3250,6 +3271,7 @@
 (^|\.)shadowsocks.com.hk$
 (^|\.)shadowsocks.org$
 (^|\.)shahit.biz$
+(^|\.)shanghainationalparty.com$
 (^|\.)share-videos.se$
 (^|\.)share.america.gov$
 (^|\.)sharecool.org$
@@ -3289,6 +3311,7 @@
 (^|\.)sing-box.sagernet.org$
 (^|\.)singaporepools.com.sg$
 (^|\.)singlelogin.se$
+(^|\.)singpao.com.hk$
 (^|\.)singtao.com$
 (^|\.)singtaousa.com$
 (^|\.)sinoants.com$
@@ -3356,6 +3379,7 @@
 (^|\.)sotwe.com$
 (^|\.)soubory.com$
 (^|\.)soulcaliburhentai.net$
+(^|\.)soulogic.com$
 (^|\.)soundcloud.com$
 (^|\.)soundofhope.org$
 (^|\.)soundon.fm$
@@ -3366,6 +3390,7 @@
 (^|\.)southnews.com.tw$
 (^|\.)southpark.cc.com$
 (^|\.)sowers.org.hk$
+(^|\.)spacedesk.net$
 (^|\.)spaceforce.mil$
 (^|\.)spaces.hightail.com$
 (^|\.)spacex.com$
@@ -3500,6 +3525,7 @@
 (^|\.)taiwanncf.org.tw$
 (^|\.)taiwannews.com.tw$
 (^|\.)taiwanonline.cc$
+(^|\.)taiwantoday.tw$
 (^|\.)taiwantt.org.tw$
 (^|\.)talkatone.com$
 (^|\.)talkboxapp.com$
@@ -3564,6 +3590,7 @@
 (^|\.)thecenter.mit.edu$
 (^|\.)thechasernews.co.uk$
 (^|\.)thechinacollection.org$
+(^|\.)thecollectivehk.com$
 (^|\.)theconversation.com$
 (^|\.)thedalailamamovie.com$
 (^|\.)thediplomat.com$
@@ -3579,18 +3606,22 @@
 (^|\.)theinitium.com$
 (^|\.)theintercept.com$
 (^|\.)thenewslens.com$
+(^|\.)theonlinecitizen.com$
 (^|\.)thepiratebay.org$
 (^|\.)theporndude.com$
 (^|\.)theportalwiki.com$
 (^|\.)theprint.in$
 (^|\.)thesaturdaypaper.com.au$
+(^|\.)thestandard.com.hk$
 (^|\.)thestandnews.com$
+(^|\.)thestar.com$
 (^|\.)thetatoken.org$
 (^|\.)thetibetpost.com$
 (^|\.)thetvdb.com$
 (^|\.)theweek.com$
 (^|\.)thewgo.org$
 (^|\.)thewirechina.com$
+(^|\.)thewitnesshk.com$
 (^|\.)theync.com$
 (^|\.)thinkchina.sg$
 (^|\.)thinkgeek.com$
@@ -4033,6 +4064,7 @@
 (^|\.)w-pool.com$
 (^|\.)w3s.link$
 (^|\.)waffle1999.com$
+(^|\.)waifulabs.com$
 (^|\.)wainao.me$
 (^|\.)walletconnect.com$
 (^|\.)walletconnect.org$
@@ -4162,10 +4194,12 @@
 (^|\.)woeser.com$
 (^|\.)wokar.org$
 (^|\.)wolfax.com$
+(^|\.)womany.net$
 (^|\.)wombo.ai$
 (^|\.)woolyss.com$
 (^|\.)woopie.jp$
 (^|\.)woopie.tv$
+(^|\.)wordpress.com$
 (^|\.)work2icu.org$
 (^|\.)workatruna.com$
 (^|\.)workerempowerment.org$
@@ -4249,6 +4283,7 @@
 (^|\.)xn--noss43i.com$
 (^|\.)xn--oiq.cc$
 (^|\.)xn--p8j9a0d9c9a.xn--q9jyb4c$
+(^|\.)xn--tiq30f9x7a5ym3tz.com$
 (^|\.)xn--u2u927b.com$
 (^|\.)xn--vuqv2cf7wzyig79c.com$
 (^|\.)xnpool.com$
