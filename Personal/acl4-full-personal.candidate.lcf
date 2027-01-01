@@ -48,6 +48,29 @@ proxy-test-url = https://cp.cloudflare.com/generate_204
 DOMAIN-SUFFIX,nodeseek.com,📰 刷帖
 DOMAIN-SUFFIX,v2ex.com,📰 刷帖
 DOMAIN-SUFFIX,linux.do,📰 刷帖
+DOMAIN-SUFFIX,binance.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,binance.info,🇯🇵 日本节点
+DOMAIN-SUFFIX,binance.me,🇯🇵 日本节点
+DOMAIN-SUFFIX,binance.cloud,🇯🇵 日本节点
+DOMAIN-SUFFIX,binanceapi.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,binance.vision,🇯🇵 日本节点
+DOMAIN-SUFFIX,binancecnt.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,binancefuture.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,binancezh.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,binancezh.cc,🇯🇵 日本节点
+DOMAIN-SUFFIX,bnbstatic.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,bntrace.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,bnappzh.co,🇯🇵 日本节点
+DOMAIN-SUFFIX,bnappzh.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,bnbzh.ac,🇯🇵 日本节点
+DOMAIN-SUFFIX,bsappapi.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,bsappapi.cc,🇯🇵 日本节点
+DOMAIN-SUFFIX,bscdnweb.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,saasexch.com,🇯🇵 日本节点
+DOMAIN-SUFFIX,saasexch.cc,🇯🇵 日本节点
+DOMAIN-SUFFIX,saasexch.co,🇯🇵 日本节点
+DOMAIN-SUFFIX,saasexch.info,🇯🇵 日本节点
+DOMAIN-SUFFIX,saasexch.io,🇯🇵 日本节点
 DOMAIN-SUFFIX,anthropic.com,🤖 AI 服务
 DOMAIN-SUFFIX,claude.ai,🤖 AI 服务
 DOMAIN-SUFFIX,claude.com,🤖 AI 服务

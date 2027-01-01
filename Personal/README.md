@@ -19,7 +19,7 @@
 
 ## 分组与默认值
 
-Mihomo 模板有 30 个组（29 个手动选择组和 1 个刷帖回落组）、39 个远程规则源和 110 条匹配规则。Loon 候选模板额外引用一份中国 IP 列表。
+Mihomo 模板有 30 个组（29 个手动选择组和 1 个刷帖回落组）、39 个远程规则源和 133 条匹配规则。Loon 候选模板额外引用一份中国 IP 列表。
 
 - 香港、美国、日本：沿用上游已有地区组，调整名称匹配；仅保留现有三地。
 - 节点选择：默认香港。
@@ -28,6 +28,7 @@ Mihomo 模板有 30 个组（29 个手动选择组和 1 个刷帖回落组）、
 - **共享验证服务**按目标主机分流。其他网站访问 `hcaptcha.com` 及其子域名、`challenges.cloudflare.com` 时也走 AI 组。域名规则只控制进入该 Mihomo 实例且能识别目标的连接。使用本地模型网关时，还需核对网关上游的实际出口。
 - **共用域名**在 AI 汇总之前匹配。Google 搜索、Play、地图和字体等仍走谷歌服务，苹果的中继及定位域名跟随苹果服务，`qwen.ai` 和 `hunyuan.tencent.com` 等保留直连，三条 DoubleClick 主机仍由应用净化处理。国际 AI 端点（如 `dashscope-intl.aliyuncs.com`）由 AI 汇总匹配。
 - **Twitter** 默认美国，日本、香港、节点选择可选。[Twitter.list](rules/Twitter.list) 保留原来的 6 个 IP 段、`twitter` 关键词及 26 条域名后缀。AI 汇总排在 Twitter、微软、谷歌和 Github 的通用列表前，`grok.x.com` 走 AI，`x.com` 走 Twitter。
+- **币安国际站**的登录、网页、App、API 和静态资源使用 23 条内联域名后缀，直接指定 `🇯🇵 日本节点`。切换普通代理不会改变匹配结果，切换日本组内的节点会改变出口。使用前确认套餐有日本节点。币安美国站、其他交易所及第三方登录和共享验证服务沿用原策略。域名后缀匹配无法区分同一主机上的登录、行情和交易页面。
 - TikTok：默认日本，美国和香港可选；分流不等于地区解锁。
 - 游戏平台、独立 Steam：默认 DIRECT，香港等可选。SteamCN 仍优先全球直连；该上游列表包含 steamcontent.com、steamusercontent.com 等较宽的后缀，并非精确的中国 CDN 地理识别。
 - **油管**默认美国，可选节点选择、香港、日本等。ACL4SSR 的 `YouTube.list` 排在谷歌通用列表之前，覆盖 `googlevideo.com`、`ytimg.com`、`youtu.be` 和 `youtubei.googleapis.com` 等。
@@ -93,6 +94,10 @@ python -I -B -m unittest discover -s Personal -p "test_*.py" -v
 Loon 使用独立 DNS 配置和文本远程规则。候选模板将 ACL4SSR `ChinaIp.list` 放在远程列表末尾，Mihomo 的最后一条中国 IP 规则使用 GEOIP。两端共用 AI、Twitter 和 Claude 等规则源。Loon 的本地规则和远程规则优先级、`DOMAIN-REGEX`、刷帖 `fallback` 参数、NameRegexFilter、节点注入及 REALITY/Vision 连接仍需在设备上验证。若客户端只显示 `Available`，或 AI 规则直接指向 `US`，请核对是否加载了另一份精简配置。
 
 ## 本轮验证（2027-01-01）
+
+- 币安规则基于 `8ea2db1` 增补。原有规则顺序、策略组、DNS 和 39 个远程规则集均未改变。Mihomo 隔离实例通过 198 项检查，其中 36 项检查币安相关域名。切换普通代理和组内日本节点后，13 个币安主机在两次检查中均跟随日本组。模拟所有远程规则无缓存且返回 404 时，币安的 36 项仍命中日本组。未登录真实账户。
+
+### 同日较早的 AI 规则更新
 
 - 对照个人仓库 `a3a4786`，30 个策略组、组内顺序、健康检查参数及 DNS 配置保持一致，节点注入位置为空。两次构建的 YAML 和 Loon 候选文件逐字节一致，组引用无循环，缓存路径和 Loon 标签各自唯一。
 - 八个上游及其余 34 个 Mihomo 规则地址、额外的 `ChinaIp.list` 均成功下载。五份个人规则使用本地候选快照测试，有效规则数为 AI_Rules 426、Twitter 33、Claude 3、AI 55、OpenAi 17。Mihomo 1.19.29 配置校验通过，隔离实例加载全部 39 个规则集。

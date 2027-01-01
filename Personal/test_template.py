@@ -92,6 +92,26 @@ class TemplateTests(unittest.TestCase):
                 self.assertEqual(self.first_match(host, offline=True), AI)
         self.assertEqual(self.first_match('grok.x.com', offline=True), AI)
 
+    def test_binance_uses_japan_before_remote_lists(self):
+        japan = '🇯🇵 日本节点'
+        groups = {g['name']: g for g in self.template['proxy-groups']}
+        self.assertEqual(groups[japan]['type'], 'select')
+        first_remote = next(i for i, rule in enumerate(self.rules) if rule.startswith('RULE-SET,'))
+        hosts = '''binance.com www.binance.com accounts.binance.com accounts.binance.info
+                   api.binance.com api1.binance.com fapi.binance.com stream.binance.com
+                   ws-api.binance.com api.binanceapi.com data-api.binance.vision
+                   data-stream.binance.vision public.bnbstatic.com bntrace.com binance.me
+                   bnappzh.co bsappapi.com bscdnweb.com saasexch.com saasexch.cc'''
+        for host in hosts.split():
+            with self.subTest(host=host):
+                self.assertEqual(self.first_match(host), japan)
+                self.assertTrue(any(rule.endswith(',' + japan) and matches(host, *rule.split(',')[:2])
+                                    for rule in self.rules[:first_remote]))
+        for host in ('notbinance.com', 'binance.com.example.org', 'binance.us', 'www.okx.com',
+                     'accounts.google.com', 'appleid.apple.com', 'challenges.cloudflare.com', 'hcaptcha.com'):
+            with self.subTest(host=host):
+                self.assertNotEqual(self.first_match(host), japan)
+
     def test_other_services_are_not_captured(self):
         controls = {
             TWITTER: 'x.com api.twitter.com abs.twimg.com t.co twitter.example.org',
