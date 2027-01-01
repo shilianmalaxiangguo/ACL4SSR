@@ -48,15 +48,81 @@ proxy-test-url = https://cp.cloudflare.com/generate_204
 DOMAIN-SUFFIX,nodeseek.com,📰 刷帖
 DOMAIN-SUFFIX,v2ex.com,📰 刷帖
 DOMAIN-SUFFIX,linux.do,📰 刷帖
+DOMAIN-SUFFIX,anthropic.com,🤖 AI 服务
+DOMAIN-SUFFIX,claude.ai,🤖 AI 服务
+DOMAIN-SUFFIX,claude.com,🤖 AI 服务
+DOMAIN-SUFFIX,claudeusercontent.com,🤖 AI 服务
+DOMAIN-SUFFIX,hcaptcha.com,🤖 AI 服务
+DOMAIN,challenges.cloudflare.com,🤖 AI 服务
+DOMAIN-SUFFIX,openai.com,🤖 AI 服务
+DOMAIN-SUFFIX,chatgpt.com,🤖 AI 服务
+DOMAIN-SUFFIX,oaistatic.com,🤖 AI 服务
+DOMAIN-SUFFIX,oaiusercontent.com,🤖 AI 服务
+DOMAIN-SUFFIX,gemini.google.com,🤖 AI 服务
+DOMAIN-SUFFIX,aistudio.google.com,🤖 AI 服务
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 AI 服务
+DOMAIN-SUFFIX,antigravity.google,🤖 AI 服务
+DOMAIN-SUFFIX,antigravity.google.com,🤖 AI 服务
+DOMAIN,antigravity-pa.googleapis.com,🤖 AI 服务
+DOMAIN,antigravity.googleapis.com,🤖 AI 服务
+DOMAIN,cloudcode-pa.googleapis.com,🤖 AI 服务
+DOMAIN-SUFFIX,cursor.com,🤖 AI 服务
+DOMAIN-SUFFIX,cursor.sh,🤖 AI 服务
+DOMAIN-SUFFIX,cursorapi.com,🤖 AI 服务
+DOMAIN-SUFFIX,windsurf.com,🤖 AI 服务
+DOMAIN-SUFFIX,codeium.com,🤖 AI 服务
+DOMAIN-SUFFIX,githubcopilot.com,🤖 AI 服务
+DOMAIN,copilot-proxy.githubusercontent.com,🤖 AI 服务
+DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI 服务
+DOMAIN-SUFFIX,grok.x.com,🤖 AI 服务
+DOMAIN-SUFFIX,grok.com,🤖 AI 服务
+DOMAIN-SUFFIX,x.ai,🤖 AI 服务
+DOMAIN-SUFFIX,openrouter.ai,🤖 AI 服务
+DOMAIN-SUFFIX,factory.ai,🤖 AI 服务
+DOMAIN,www.google.com,🔍 谷歌服务
+DOMAIN,play.google.com,🔍 谷歌服务
+DOMAIN,apis.google.com,🔍 谷歌服务
+DOMAIN,www.googleapis.com,🔍 谷歌服务
+DOMAIN,maps.googleapis.com,🔍 谷歌服务
+DOMAIN,maps.gstatic.com,🔍 谷歌服务
+DOMAIN,streetviewpixels-pa.googleapis.com,🔍 谷歌服务
+DOMAIN,fonts.googleapis.com,🔍 谷歌服务
+DOMAIN,fonts.gstatic.com,🔍 谷歌服务
+DOMAIN,www.gstatic.com,🔍 谷歌服务
+DOMAIN,ssl.gstatic.com,🔍 谷歌服务
+DOMAIN,lh3.google.com,🔍 谷歌服务
+DOMAIN,lh3.googleusercontent.com,🔍 谷歌服务
+DOMAIN,lh5.googleusercontent.com,🔍 谷歌服务
+DOMAIN,encrypted-tbn0.gstatic.com,🔍 谷歌服务
+DOMAIN,encrypted-tbn1.gstatic.com,🔍 谷歌服务
+DOMAIN,encrypted-tbn2.gstatic.com,🔍 谷歌服务
+DOMAIN,encrypted-tbn3.gstatic.com,🔍 谷歌服务
+DOMAIN,content-autofill.googleapis.com,🔍 谷歌服务
+DOMAIN,optimizationguide-pa.googleapis.com,🔍 谷歌服务
+DOMAIN,csp.withgoogle.com,🔍 谷歌服务
+DOMAIN,ogs.google.com,🔍 谷歌服务
+DOMAIN,ogads-pa.clients6.google.com,🔍 谷歌服务
+DOMAIN,apple-relay.apple.com,🍎 苹果服务
+DOMAIN,apple-relay.mask.apple-dns.net,🍎 苹果服务
+DOMAIN,gspe1-ssl.ls.apple.com,🍎 苹果服务
+DOMAIN,www.googletagmanager.com,🎯 全球直连
+DOMAIN,seed.bytedance.com,🎯 全球直连
+DOMAIN,ernie-blog.cdn.bcebos.com,🎯 全球直连
+DOMAIN-SUFFIX,hunyuan.tencent.com,🎯 全球直连
+DOMAIN-SUFFIX,qwen.ai,🎯 全球直连
+DOMAIN,googleads.g.doubleclick.net,🍃 应用净化
+DOMAIN,static.doubleclick.net,🍃 应用净化
+DOMAIN,td.doubleclick.net,🍃 应用净化
+DOMAIN-REGEX,^chatgpt-async-webps-prod-[a-z0-9-]+-[0-9]+\.webpubsub\.azure\.com$,🤖 AI 服务
 FINAL,🐟 漏网之鱼
 
 [Remote Rule]
-https://raw.githubusercontent.com/elianokk/Shunt_Rules/main/rule/Loon/AI_Rules.lsr, policy=🤖 AI 服务, tag=personal-AI_Rules, enabled=true
-https://raw.githubusercontent.com/elianokk/Shunt_Rules/main/rule/Loon/Twitter.lsr, policy=🐦 Twitter, tag=personal-Twitter, enabled=true
-https://raw.githubusercontent.com/elianokk/Shunt_Rules/main/rule/Loon/Claude.lsr, policy=🤖 AI 服务, tag=personal-Claude, enabled=true
+https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/AI_Rules.list, policy=🤖 AI 服务, tag=personal-AI_Rules, enabled=true
+https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/Twitter.list, policy=🐦 Twitter, tag=personal-Twitter, enabled=true
+https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/Claude.list, policy=🤖 AI 服务, tag=personal-Claude, enabled=true
 https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list, policy=🎯 全球直连, tag=personal-LocalAreaNetwork, enabled=true
-https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list, policy=🤖 AI 服务, tag=personal-AI, enabled=true
-https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list, policy=🤖 AI 服务, tag=personal-OpenAi, enabled=true
+https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/AI.list, policy=🤖 AI 服务, tag=personal-AI, enabled=true
+https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/OpenAi.list, policy=🤖 AI 服务, tag=personal-OpenAi, enabled=true
 https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list, policy=🎯 全球直连, tag=personal-UnBan, enabled=true
 https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list, policy=🛑 广告拦截, tag=personal-BanAD, enabled=true
 https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list, policy=🍃 应用净化, tag=personal-BanProgramAD, enabled=true
@@ -89,4 +155,5 @@ https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
 https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list, policy=🎯 全球直连, tag=personal-ChinaDomain, enabled=true
 https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list, policy=🎯 全球直连, tag=personal-ChinaCompanyIp, enabled=true
 https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list, policy=🎯 全球直连, tag=personal-Download, enabled=true
+https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ProxyGFWlist.list, policy=🚀 节点选择, tag=personal-ProxyGFWlistAuto, enabled=true
 https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaIp.list, policy=🎯 全球直连, tag=personal-final-cn, enabled=true

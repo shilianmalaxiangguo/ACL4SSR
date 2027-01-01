@@ -1,6 +1,8 @@
 # ACL4SSR Full NoAuto 个人扩展
 
-以 [ACL4SSR_Online_Full_NoAuto.ini](../Clash/config/ACL4SSR_Online_Full_NoAuto.ini) 为底稿，保留全部原有服务分类及规则源，增加刷帖、独立 Steam、TikTok、谷歌服务、Github、Twitter 与 Claude，并接入 Shunt_Rules 的完整 AI_Rules。ACL4SSR 原作及本目录派生配置遵循 [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh)。基线为本 fork 的 `f7c4233`，图标扩展提交为 `0450624`（2026-09-08 核验）；2026-10-13 已同步上游 `802e3ab`（fork 与上游差距为 0），并引用 [elianokk/Shunt_Rules](https://github.com/elianokk/Shunt_Rules) 的 Twitter/Claude 规则；2026-10-20 接入完整 `AI_Rules.lsr`，并将 Github 默认出口改为美国；2026-10-28 把 `📰 刷帖` 从手动选择改为回落组。
+以 [ACL4SSR_Online_Full_NoAuto.ini](../Clash/config/ACL4SSR_Online_Full_NoAuto.ini) 为底稿，保留原有服务分类，增加刷帖、独立 Steam、TikTok、谷歌服务、Github、Twitter 与 AI 分流。日常使用 [妙妙屋 X / Mihomo YAML 模板](acl4-full-personal__v3.yaml)。ACL4SSR 原作及派生配置遵循 [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh)，五份第三方规则快照的[来源和许可](rules/README.md)单独列出。
+
+本 fork 的初始基线为 `f7c4233`，图标扩展提交为 `0450624`。2026-10-13 同步上游 `802e3ab` 并接入 Twitter 和 Claude，2026-10-20 加入 AI 汇总并将 Github 默认出口改为美国，2026-10-28 将刷帖改为回落组。2027-01-01 替换三个已失效的规则链接，保留原有策略组及其默认选项。
 
 ## 使用哪个文件
 
@@ -17,16 +19,18 @@
 
 ## 分组与默认值
 
-共 30 个组：29 个手动选择组加 1 个回落组（`📰 刷帖`），无自动测速切换。当前生成结果为 30 个分组、38 个规则源、43 条规则。
+Mihomo 模板有 30 个组（29 个手动选择组和 1 个刷帖回落组）、39 个远程规则源和 110 条匹配规则。Loon 候选模板额外引用一份中国 IP 列表。
 
 - 香港、美国、日本：沿用上游已有地区组，调整名称匹配；仅保留现有三地。
 - 节点选择：默认香港。
 - 刷帖：回落组，成员顺序为香港 → 美国 → 日本 → 节点选择，按顺序取第一个健康检查通过的组；检测地址 `https://www.gstatic.com/generate_204`，每 120 秒检查一次，`lazy: false`、`timeout: 3000`、`max-failed-times: 2`。匹配 NodeSeek、V2EX、Linux.do 及子域名。“节点选择”作为最后一个回落出口，可通过其中的“手动切换”选择其他地区；它仍默认香港，未调整时可能与前面的香港出口重复。
-- AI 服务：默认美国，日本可选；在 AI 相关规则中最先加载 Shunt_Rules 的完整 `AI_Rules.lsr`，覆盖 ChatGPT、Claude、Gemini、Copilot、Grok、Cursor、Windsurf、Hugging Face、OpenRouter 等，排在 Twitter、微软、谷歌和 Github 之前。ACL4SSR `AI.list`、`OpenAi.list` 与 Shunt_Rules `Claude.lsr` 保留作补充，不删除，也不新增 AI 策略组。
-- Twitter：默认美国，日本、香港、节点选择可选；规则取自 Shunt_Rules 的 Twitter 列表（6 条 `IP-CIDR`、`DOMAIN-KEYWORD,twitter`、26 条域名后缀），排在 ProxyGFWlist 之前，`twitter` 关键词因此不再落到节点选择；`grok.x.com` 已由更靠前的 AI_Rules 接管，不会先命中 Twitter。
+- **AI 服务**默认美国，日本可选。模板内置 Claude 的模型 API、登录、OAuth、下载、MCP 和浏览器验证域名，也覆盖 OpenAI、Gemini、Copilot、Grok、Cursor、Windsurf、OpenRouter 和 Factory 等的核心入口。ChatGPT 的 Azure 异步连接使用单独的 `DOMAIN-REGEX`。其余域名由 [AI_Rules](rules/AI_Rules.list)、[Claude](rules/Claude.list)、[AI](rules/AI.list) 和 [OpenAi](rules/OpenAi.list) 补充。
+- **共享验证服务**按目标主机分流。其他网站访问 `hcaptcha.com` 及其子域名、`challenges.cloudflare.com` 时也走 AI 组。域名规则只控制进入该 Mihomo 实例且能识别目标的连接。使用本地模型网关时，还需核对网关上游的实际出口。
+- **共用域名**在 AI 汇总之前匹配。Google 搜索、Play、地图和字体等仍走谷歌服务，苹果的中继及定位域名跟随苹果服务，`qwen.ai` 和 `hunyuan.tencent.com` 等保留直连，三条 DoubleClick 主机仍由应用净化处理。国际 AI 端点（如 `dashscope-intl.aliyuncs.com`）由 AI 汇总匹配。
+- **Twitter** 默认美国，日本、香港、节点选择可选。[Twitter.list](rules/Twitter.list) 保留原来的 6 个 IP 段、`twitter` 关键词及 26 条域名后缀。AI 汇总排在 Twitter、微软、谷歌和 Github 的通用列表前，`grok.x.com` 走 AI，`x.com` 走 Twitter。
 - TikTok：默认日本，美国和香港可选；分流不等于地区解锁。
 - 游戏平台、独立 Steam：默认 DIRECT，香港等可选。SteamCN 仍优先全球直连；该上游列表包含 steamcontent.com、steamusercontent.com 等较宽的后缀，并非精确的中国 CDN 地理识别。
-- 油管：默认美国，节点选择、香港、日本可选；使用 ACL4SSR 自有 `YouTube.list`（17 条，含 `googlevideo.com`、`ytimg.com`、`youtu.be`、`youtubei.googleapis.com`），排在谷歌服务之前，因此 YouTube 全部走该组，不落到谷歌服务。
+- **油管**默认美国，可选节点选择、香港、日本等。ACL4SSR 的 `YouTube.list` 排在谷歌通用列表之前，覆盖 `googlevideo.com`、`ytimg.com`、`youtu.be` 和 `youtubei.googleapis.com` 等。
 - 奈飞、国外媒体、电报、谷歌服务：默认跟随节点选择。
 - Github：默认美国，节点选择、香港、日本、DIRECT 可选；Github 与 GitLab 共用该组和两条 blackmatrix7 规则源，两者默认都走美国，不再跟随节点选择。
 - 哔哩哔哩、国内媒体、苹果、微软、Bing、OneDrive、谷歌 FCM、网易音乐：默认直连。
@@ -39,7 +43,11 @@
 
 ## 日常维护
 
-修改个人 INI 即可维护策略。例如增加论坛：
+**规则内容**由 [GitHub Actions](../.github/workflows/sync-personal-rules.yml) 每天北京时间 12:37 检查，也支持手动运行。八个上游汇成 [五份快照](rules/README.md)。只有内容变化且所有检查通过才推送，发生 404、异常增删或分流回归时保留上一版。其余 34 个 Mihomo 规则集继续直接引用各自的公开地址。公开仓库长期无活动后要留意 GitHub 是否暂停计划任务。
+
+**模板只需在迁移或结构调整时更新**。先将工作流、快照和新版 YAML 一起发布到 `master`，确认五个 Raw 地址均可下载并与仓库内容一致，再备份并更新妙妙屋里保存的模板，预览订阅并刷新客户端。日后仅快照内容变化，无需重复导入模板。Mihomo 通过“节点选择”每 24 小时检查一次规则集，生效时间取决于客户端下次成功刷新。下载规则使用的代理与实际访问 AI 的策略组分开设置。
+
+**分组、默认选项和优先级**由个人 INI 维护。增加论坛时可使用以下格式。
 
 ```ini
 ruleset=📰 刷帖,[]DOMAIN-SUFFIX,example.org
@@ -47,20 +55,25 @@ ruleset=📰 刷帖,[]DOMAIN-SUFFIX,example.org
 
 将它放在现有三条刷帖规则旁。调整默认出口时，把对应 `custom_proxy_group` 的目标选项放到第一位；回落组则调整成员顺序，并在行末追加检测地址与检查间隔。Windows DNS 则编辑 `mihomo-base.yaml`。
 
-安装 Python 和 PyYAML 后，在仓库根目录运行：
+构建和回归测试使用 Python 3.12。在仓库根目录运行以下命令。
 
 ```text
-python -m pip install PyYAML
-python Personal/build.py
+python -m pip install PyYAML==6.0.5
+python -I -B Personal/build.py
+python -I -B -m unittest discover -s Personal -p "test_*.py" -v
 ```
 
-将修改后的 INI、`group-ui.yaml`、基础 YAML 和生成结果一并提交到自己的 fork；不修改上游原文件。通用规则 URL 继续引用 ACL4SSR 官方，Github/GitLab 引用 blackmatrix7，AI_Rules/Twitter/Claude 引用 elianokk/Shunt_Rules，从而接收规则源更新。所有 Mihomo 远程规则源保持 `interval: 86400`，即每 24 小时更新，下载使用“节点选择”；`RULE-SET,AI_Rules,🤖 AI 服务` 决定的是 AI 网站流量的出口，两者用途不同。修改 INI 本身不会自动触发构建或自动同步妙妙屋的本地模板副本。
+个人配置和快照维护在 `Personal/`，独立工作流放在 `.github/workflows/`。上游 GFWList 工作流保持原样。
 
-2026-11-27 更新：Shunt_Rules 仓库已从 `Keviin560/Shunt_Rules` 迁移到 [elianokk/Shunt_Rules](https://github.com/elianokk/Shunt_Rules)（旧地址 301 跳转，`rule/Loon/*.lsr` 路径不变）。本次把 INI 中 AI_Rules、Twitter、Claude 三条规则源统一改为新仓库地址并重新生成 YAML / Loon 模板；规则内容仍由客户端每 24 小时拉取，不改变任何分组默认值。
+2027-01-01 检查时，`elianokk/Shunt_Rules` 的 AI、Twitter、Claude 三个旧地址均返回 HTTP 404。新链接保留 `AI_Rules`、`Twitter`、`Claude` 三个规则集标识。原作者新仓库的 `AI.lsr` 用于国内 AI，国际 AI 使用 `AI%20Intl.lsr`。两端都使用纯文本规则，Mihomo 按 `classical` 和 `text` 读取，Loon 按 `[Remote Rule]` 读取。
+
+官方的 [通用列表](https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list) 和 [自动生成列表](https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ProxyGFWlist.list) 文件同名，内容不同。`ProxyGFWlist` 保留在原位置。`ProxyGFWlistAuto` 在 `ChinaDomain`、`ChinaCompanyIp` 和 `Download` 之后补充匹配，两份列表的缓存路径和 Loon 标签独立。这样可以跟进官方自动更新，同时保留 `c.mi.com`、`shortconn.im.qcloud.com` 等的直连优先级。
+
+2026-11-27 曾将 `Keviin560/Shunt_Rules` 的三条规则链接更新为 `elianokk/Shunt_Rules`。两组旧链接均已停用。
 
 2026-11-12 更新：为 `📰 刷帖` 补上“节点选择”作为第四个回落成员，保留前三项顺序和现有 AI 规则源；Loon 候选模板显式设置 `proxy-test-url = https://cp.cloudflare.com/generate_204`，全局测速超时仍为 5 秒。`mihomo-base.yaml`、`group-ui.yaml`、`proxies: null` 均保持原样。
 
-Shunt_Rules 提供 `rule/Mihomo/*.mrs`（编译格式）与 `rule/Loon/*.lsr`（纯文本）两套产物。本目录只引用 `.lsr`：文本可含 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-REGEX`、`IP-CIDR,...,no-resolve` 等类型，Mihomo 按 `behavior: classical` 文本规则集读取，Loon 按 `[Remote Rule]` 读取，两端因此共用同一行 `ruleset=`。AI_Rules、Twitter、Claude 均照此接入，例如 `ruleset=🤖 AI 服务,https://raw.githubusercontent.com/elianokk/Shunt_Rules/main/rule/Loon/AI_Rules.lsr`；不要改用 `.mrs`，生成器只处理文本规则，`.mrs` 需要额外的 `format: mrs` 规则集与独立文件后缀。
+新增规则时可用 `[]DOMAIN,example.org` 精确匹配主机，用 `[]DOMAIN-SUFFIX,example.org` 同时匹配子域名。`[]DOMAIN-REGEX,` 后的表达式需要限定匹配范围。生成器按远程文件名生成规则集标识，文件重名或需要保留原标识时，核对 `build.py` 中的 `PROVIDER_ALIASES`。
 
 本目录发布在自己的 fork，可使用以下入口：
 
@@ -71,15 +84,25 @@ Shunt_Rules 提供 `rule/Mihomo/*.mrs`（编译格式）与 `rule/Loon/*.lsr`（
 
 2026-09-08 实测：新建模板选择 **Clash → 链接**，填写上方 YAML Raw 地址；文件已经是 V3 且自带 Fake-IP DNS，无需再执行 V2 转换。`📰 刷帖` 是策略组，三条 `DOMAIN-SUFFIX` 是把论坛流量送到该组的规则。GitHub 的 Sync fork、面板模板重新导入、客户端每 24 小时更新远程规则集，是三个独立动作。
 
-本次改动落地仍需三个独立步骤：1) 将 `Personal/` 修改提交并 `git push` 到自己的 GitHub fork；2) 在妙妙屋重新导入/保存 `acl4-full-personal__v3.yaml` 模板，或更新模板 Raw 地址后重新拉取；3) 对已保存的订阅重新生成一次。只完成 GitHub 推送不会自动改变妙妙屋中已保存的模板或订阅，客户端也不会仅因规则源更新就切换已有同名组选择。
+如果新版模板在妙妙屋预览或订阅验证中出现问题，恢复迁移前备份的模板并重新生成订阅。只回退 GitHub 中的 YAML 不会改变面板已保存的内容。
 
 历史记录（2026-09-08）：MMWX 0.5.3 会把显式 `DIRECT` 也按 `filter` 过滤；生成器已将明确列出的 DIRECT/REJECT 加入筛选表达式，保留网易音乐默认直连。港美两节点的实际套餐订阅通过 Mihomo 1.19.30 校验及两地 HTTPS 出口测试，刷帖、AI、GitHub、网易音乐分流通过；日本空组被面板移除，TikTok 此时首选美国。独立测试启用了本地 Fake-IP DNS、关闭 TUN；不代表系统级 DNS 无泄漏、流媒体地区解锁或手机客户端已验收。
 
 ## Loon 边界
 
-Loon 使用独立的 DNS 配置以及文本远程规则，不能直接照搬 Mihomo DNS，也不能直接导入 Surge 配置。候选版把中国 IP 直连放在远程列表末尾，使用 ACL4SSR `ChinaIp.list`，与 Mihomo 的最终 GEOIP 数据来源不同。生成器已把 `AI_Rules`、`Twitter`、`Claude` 三条 `.lsr`、Github 新默认值和 `📰 刷帖 = fallback, ...` 写入候选文件，但它仍是候选模板；Loon 的 fallback 参数语法（`url`、`interval`）也尚未在真机核对。共享规则顺序、NameRegexFilter、节点注入及 REALITY/Vision 连接仍需在实际 Loon 上验证；当前文件不作为已验收的手机/Mac 正式订阅，也不宣称已在真实 Loon 设备上通过。若客户端仍只显示 `Available`，或 AI 规则仍直接指向 `US`，说明加载的是另一份精简配置；推送仓库不会自动替换它。
+Loon 使用独立 DNS 配置和文本远程规则。候选模板将 ACL4SSR `ChinaIp.list` 放在远程列表末尾，Mihomo 的最后一条中国 IP 规则使用 GEOIP。两端共用 AI、Twitter 和 Claude 等规则源。Loon 的本地规则和远程规则优先级、`DOMAIN-REGEX`、刷帖 `fallback` 参数、NameRegexFilter、节点注入及 REALITY/Vision 连接仍需在设备上验证。若客户端只显示 `Available`，或 AI 规则直接指向 `US`，请核对是否加载了另一份精简配置。
 
-## 本轮验证（2026-11-12）
+## 本轮验证（2027-01-01）
+
+- 对照个人仓库 `a3a4786`，30 个策略组、组内顺序、健康检查参数及 DNS 配置保持一致，节点注入位置为空。两次构建的 YAML 和 Loon 候选文件逐字节一致，组引用无循环，缓存路径和 Loon 标签各自唯一。
+- 八个上游及其余 34 个 Mihomo 规则地址、额外的 `ChinaIp.list` 均成功下载。五份个人规则使用本地候选快照测试，有效规则数为 AI_Rules 426、Twitter 33、Claude 3、AI 55、OpenAi 17。Mihomo 1.19.29 配置校验通过，隔离实例加载全部 39 个规则集。
+- 162 项分流检查全部通过，覆盖 26 个实际被规则引用的策略组和 32 个 AI 请求。`grok.x.com`、Copilot、Gemini 和 ChatGPT 异步连接走 AI，`x.com` 和 Twitter IP 段走 Twitter，Google 搜索走谷歌服务，YouTube 走油管。`c.mi.com` 保留直连，`anntw.com` 命中自动更新列表。
+- 在四个 AI 地址均返回 404 且没有缓存时，12 个 Claude 相关主机仍命中 AI，Google 搜索、GitHub API、Google Storage 和本地回环四个对照项保持原分流。工作流的离线测试还覆盖上游失效、异常增删、重复运行、五个固定地址与共享域名。
+- 所有 39 个规则集均无缓存且返回 404 时，使用本机已有地理数据库启动。分别选择美国和日本，每轮 24 项全部通过。22 个 AI 请求跟随手选组，Google 搜索和 V2EX 仍按各自的内联规则分流。仅由远程列表覆盖的站点仍依赖成功下载或旧缓存。
+- 既有 `ChinaMedia`、`ProxyMedia` 和 `Download` 列表分别有 1、1、7 条 `URL-REGEX` 被 Mihomo 跳过。本次新增的 `DOMAIN-REGEX` 已实际命中。
+- 测试使用当次下载的规则缓存、回环地址上的模拟出口，并关闭测试实例的 TUN 和 DNS。结果只验证匹配与分组选择，未测试真实节点连通、地区解锁、妙妙屋渲染或 Loon 真机。
+
+## 历史验证（2026-11-12）
 
 - 重新构建后仍为 30 个分组、38 个远程规则源、43 条规则；两份生成文件重复构建字节一致，组引用无循环，Mihomo 1.19.29 配置检查通过。
 - 38 个实时规则源全部下载并加载，Shunt_Rules `AI_Rules.lsr` 本次为 214 条。23 项运行时分流检查通过，覆盖三类论坛、ChatGPT/Claude/Gemini/Copilot/Grok/Cursor/Windsurf/Hugging Face/OpenRouter 等 AI 服务，以及 Twitter、YouTube、Google、Github 和漏网规则的回归项；AI 的 `DOMAIN-REGEX` 规则也验证命中 `🤖 AI 服务`。

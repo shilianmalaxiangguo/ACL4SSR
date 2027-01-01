@@ -1,0 +1,55 @@
+name: 同步个人 AI 和 Twitter 规则
+
+on:
+  schedule:
+    - cron: '37 4 * * *'  # UTC+8 12:37
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: sync-personal-rules
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'shilianmalaxiangguo/ACL4SSR' && github.ref == 'refs/heads/master' && github.event.repository.default_branch == 'master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.12'
+      - name: 检查模板是否与维护源一致
+        shell: bash
+        run: |
+          # CPython 3.12, Linux x86_64. Only template checks need PyYAML.
+          python -I -m pip install --only-binary=:all: --no-deps --require-hashes -r /dev/stdin <<'REQUIREMENTS'
+          PyYAML==6.0.5 --hash=sha256:16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426
+          REQUIREMENTS
+          python -I -B Personal/build.py
+          git diff --exit-code -- Personal/acl4-full-personal__v3.yaml Personal/acl4-full-personal.candidate.lcf
+      - name: 下载、校验并测试候选规则
+        run: |
+          python -I -B Personal/sync_rules.py
+          python -I -B -m unittest discover -s Personal -p 'test_*.py' -v
+      - name: 仅提交通过校验且有变化的规则
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          git add -- Personal/rules/{AI_Rules,Twitter,Claude,AI,OpenAi}.list
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            printf '规则无变化，跳过提交。\n'
+            exit 0
+          fi
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '同步个人 AI 和 Twitter 分流规则' -m 'Co-Authored-By: BaoCode <noreply@baocode.dev>'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/master

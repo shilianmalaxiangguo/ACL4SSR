@@ -330,6 +330,72 @@ rules:
 - DOMAIN-SUFFIX,nodeseek.com,📰 刷帖
 - DOMAIN-SUFFIX,v2ex.com,📰 刷帖
 - DOMAIN-SUFFIX,linux.do,📰 刷帖
+- DOMAIN-SUFFIX,anthropic.com,🤖 AI 服务
+- DOMAIN-SUFFIX,claude.ai,🤖 AI 服务
+- DOMAIN-SUFFIX,claude.com,🤖 AI 服务
+- DOMAIN-SUFFIX,claudeusercontent.com,🤖 AI 服务
+- DOMAIN-SUFFIX,hcaptcha.com,🤖 AI 服务
+- DOMAIN,challenges.cloudflare.com,🤖 AI 服务
+- DOMAIN-SUFFIX,openai.com,🤖 AI 服务
+- DOMAIN-SUFFIX,chatgpt.com,🤖 AI 服务
+- DOMAIN-SUFFIX,oaistatic.com,🤖 AI 服务
+- DOMAIN-SUFFIX,oaiusercontent.com,🤖 AI 服务
+- DOMAIN-SUFFIX,gemini.google.com,🤖 AI 服务
+- DOMAIN-SUFFIX,aistudio.google.com,🤖 AI 服务
+- DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 AI 服务
+- DOMAIN-SUFFIX,antigravity.google,🤖 AI 服务
+- DOMAIN-SUFFIX,antigravity.google.com,🤖 AI 服务
+- DOMAIN,antigravity-pa.googleapis.com,🤖 AI 服务
+- DOMAIN,antigravity.googleapis.com,🤖 AI 服务
+- DOMAIN,cloudcode-pa.googleapis.com,🤖 AI 服务
+- DOMAIN-SUFFIX,cursor.com,🤖 AI 服务
+- DOMAIN-SUFFIX,cursor.sh,🤖 AI 服务
+- DOMAIN-SUFFIX,cursorapi.com,🤖 AI 服务
+- DOMAIN-SUFFIX,windsurf.com,🤖 AI 服务
+- DOMAIN-SUFFIX,codeium.com,🤖 AI 服务
+- DOMAIN-SUFFIX,githubcopilot.com,🤖 AI 服务
+- DOMAIN,copilot-proxy.githubusercontent.com,🤖 AI 服务
+- DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI 服务
+- DOMAIN-SUFFIX,grok.x.com,🤖 AI 服务
+- DOMAIN-SUFFIX,grok.com,🤖 AI 服务
+- DOMAIN-SUFFIX,x.ai,🤖 AI 服务
+- DOMAIN-SUFFIX,openrouter.ai,🤖 AI 服务
+- DOMAIN-SUFFIX,factory.ai,🤖 AI 服务
+- DOMAIN,www.google.com,🔍 谷歌服务
+- DOMAIN,play.google.com,🔍 谷歌服务
+- DOMAIN,apis.google.com,🔍 谷歌服务
+- DOMAIN,www.googleapis.com,🔍 谷歌服务
+- DOMAIN,maps.googleapis.com,🔍 谷歌服务
+- DOMAIN,maps.gstatic.com,🔍 谷歌服务
+- DOMAIN,streetviewpixels-pa.googleapis.com,🔍 谷歌服务
+- DOMAIN,fonts.googleapis.com,🔍 谷歌服务
+- DOMAIN,fonts.gstatic.com,🔍 谷歌服务
+- DOMAIN,www.gstatic.com,🔍 谷歌服务
+- DOMAIN,ssl.gstatic.com,🔍 谷歌服务
+- DOMAIN,lh3.google.com,🔍 谷歌服务
+- DOMAIN,lh3.googleusercontent.com,🔍 谷歌服务
+- DOMAIN,lh5.googleusercontent.com,🔍 谷歌服务
+- DOMAIN,encrypted-tbn0.gstatic.com,🔍 谷歌服务
+- DOMAIN,encrypted-tbn1.gstatic.com,🔍 谷歌服务
+- DOMAIN,encrypted-tbn2.gstatic.com,🔍 谷歌服务
+- DOMAIN,encrypted-tbn3.gstatic.com,🔍 谷歌服务
+- DOMAIN,content-autofill.googleapis.com,🔍 谷歌服务
+- DOMAIN,optimizationguide-pa.googleapis.com,🔍 谷歌服务
+- DOMAIN,csp.withgoogle.com,🔍 谷歌服务
+- DOMAIN,ogs.google.com,🔍 谷歌服务
+- DOMAIN,ogads-pa.clients6.google.com,🔍 谷歌服务
+- DOMAIN,apple-relay.apple.com,🍎 苹果服务
+- DOMAIN,apple-relay.mask.apple-dns.net,🍎 苹果服务
+- DOMAIN,gspe1-ssl.ls.apple.com,🍎 苹果服务
+- DOMAIN,www.googletagmanager.com,🎯 全球直连
+- DOMAIN,seed.bytedance.com,🎯 全球直连
+- DOMAIN,ernie-blog.cdn.bcebos.com,🎯 全球直连
+- DOMAIN-SUFFIX,hunyuan.tencent.com,🎯 全球直连
+- DOMAIN-SUFFIX,qwen.ai,🎯 全球直连
+- DOMAIN,googleads.g.doubleclick.net,🍃 应用净化
+- DOMAIN,static.doubleclick.net,🍃 应用净化
+- DOMAIN,td.doubleclick.net,🍃 应用净化
+- DOMAIN-REGEX,^chatgpt-async-webps-prod-[a-z0-9-]+-[0-9]+\.webpubsub\.azure\.com$,🤖 AI 服务
 - RULE-SET,AI_Rules,🤖 AI 服务
 - RULE-SET,Twitter,🐦 Twitter
 - RULE-SET,Claude,🤖 AI 服务
@@ -368,6 +434,7 @@ rules:
 - RULE-SET,ChinaDomain,🎯 全球直连
 - RULE-SET,ChinaCompanyIp,🎯 全球直连
 - RULE-SET,Download,🎯 全球直连
+- RULE-SET,ProxyGFWlistAuto,🚀 节点选择
 - GEOIP,CN,🎯 全球直连,no-resolve
 - MATCH,🐟 漏网之鱼
 rule-providers:
@@ -375,7 +442,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/elianokk/Shunt_Rules/main/rule/Loon/AI_Rules.lsr
+    url: https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/AI_Rules.list
     path: ./ruleset/acl4-personal-AI_Rules.list
     interval: 86400
     proxy: 🚀 节点选择
@@ -383,7 +450,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/elianokk/Shunt_Rules/main/rule/Loon/Twitter.lsr
+    url: https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/Twitter.list
     path: ./ruleset/acl4-personal-Twitter.list
     interval: 86400
     proxy: 🚀 节点选择
@@ -391,7 +458,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/elianokk/Shunt_Rules/main/rule/Loon/Claude.lsr
+    url: https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/Claude.list
     path: ./ruleset/acl4-personal-Claude.list
     interval: 86400
     proxy: 🚀 节点选择
@@ -407,7 +474,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list
+    url: https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/AI.list
     path: ./ruleset/acl4-personal-AI.list
     interval: 86400
     proxy: 🚀 节点选择
@@ -415,7 +482,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list
+    url: https://raw.githubusercontent.com/shilianmalaxiangguo/ACL4SSR/master/Personal/rules/OpenAi.list
     path: ./ruleset/acl4-personal-OpenAi.list
     interval: 86400
     proxy: 🚀 节点选择
@@ -673,5 +740,13 @@ rule-providers:
     format: text
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list
     path: ./ruleset/acl4-personal-Download.list
+    interval: 86400
+    proxy: 🚀 节点选择
+  ProxyGFWlistAuto:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ProxyGFWlist.list
+    path: ./ruleset/acl4-personal-ProxyGFWlistAuto.list
     interval: 86400
     proxy: 🚀 节点选择

@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parent
 INI = ROOT / 'ACL4SSR_Online_Full_Personal_NoAuto.ini'
 UI = ROOT / 'group-ui.yaml'
 
+# The two ProxyGFWlist files need separate caches and Loon tags.
+PROVIDER_ALIASES = {'Ruleset/ProxyGFWlist.list': 'ProxyGFWlistAuto'}
+
 # Fallback groups use the first member whose health check passes, so member order is
 # the priority order. The INI may override the test URL and interval; the remaining
 # health-check fields live here so one place decides how fast a dead member is skipped.
@@ -162,13 +165,14 @@ def build() -> None:
                 # ACL4SSR's ChinaIp list is CN CIDRs, retaining the final position.
                 remote_lines.append('https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaIp.list'
                                     + ', policy=' + rule.policy + ', tag=personal-final-cn, enabled=true')
-            elif content.startswith('DOMAIN-SUFFIX,'):
+            elif content.startswith(('DOMAIN,', 'DOMAIN-SUFFIX,', 'DOMAIN-REGEX,')):
                 config['rules'].append(content + ',' + rule.policy)
                 loon.append(content + ',' + rule.policy)
             else:
                 raise ValueError(f'Unsupported inline rule: {content}')
         else:
-            key = Path(urlparse(rule.source).path).stem
+            path = Path(urlparse(rule.source).path)
+            key = PROVIDER_ALIASES.get(f'{path.parent.name}/{path.name}', path.stem)
             if key in config['rule-providers']:
                 raise ValueError(f'Duplicate provider: {key}')
             config['rule-providers'][key] = {
