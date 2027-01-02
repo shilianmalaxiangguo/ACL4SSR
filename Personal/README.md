@@ -44,7 +44,7 @@ Mihomo 模板有 30 个组（29 个手动选择组和 1 个刷帖回落组）、
 
 ## 日常维护
 
-**规则内容**由 [GitHub Actions](../.github/workflows/sync-personal-rules.yml) 每天北京时间 12:37 检查，也支持手动运行。八个上游汇成 [五份快照](rules/README.md)。只有内容变化且所有检查通过才推送，发生 404、异常增删或分流回归时保留上一版。其余 34 个 Mihomo 规则集继续直接引用各自的公开地址。公开仓库长期无活动后要留意 GitHub 是否暂停计划任务。
+**个人规则**由 [GitHub Actions](../.github/workflows/sync-personal-rules.yml) 每天北京时间 12:37 和 20:37 各检查一次，也支持手动运行。八个上游汇成 [五份快照](rules/README.md)。只有内容变化且所有检查通过才推送，发生 404、异常增删或分流回归时保留上一版。其余 34 个 Mihomo 规则集继续直接引用各自的公开地址。
 
 **模板只需在迁移或结构调整时更新**。先将工作流、快照和新版 YAML 一起发布到 `master`，确认五个 Raw 地址均可下载并与仓库内容一致，再备份并更新妙妙屋里保存的模板，预览订阅并刷新客户端。日后仅快照内容变化，无需重复导入模板。Mihomo 通过“节点选择”每 24 小时检查一次规则集，生效时间取决于客户端下次成功刷新。下载规则使用的代理与实际访问 AI 的策略组分开设置。
 
@@ -64,7 +64,9 @@ python -I -B Personal/build.py
 python -I -B -m unittest discover -s Personal -p "test_*.py" -v
 ```
 
-个人配置和快照维护在 `Personal/`，独立工作流放在 `.github/workflows/`。上游 GFWList 工作流保持原样。
+**本 fork 的 [通用 GFWList 任务](../.github/workflows/update.yml)** 每天北京时间 08:23 和 18:23 检查。任务先验证 AutoProxy 数据、核心域名和增删量，合并本地 UnBan 例外，再用锁定版本和 SHA-256 的 Mihomo 转换 MRS。每个目标只转换一次，同名时依次优先选用 `Clash/Ruleset` 的文本、`Clash/Providers/Ruleset` 和 `Clash/Providers` 的 YAML。发布前反读 GFWList 和 UnBan 的域名 MRS。历史规则中标签内的局部通配符无法用域名 MRS 表示，原始文本保留，新增这类规则或上游 IP 需要人工复核。升级 Mihomo 时同时核对官方资产摘要及反读结果。该任务不改个人模板与 `Clash/ProxyGFWlist.list`，模板中的两份 GFWList 仍来自官方仓库。
+
+**运行与告警**。两个同步任务共用发布队列，轮到各自执行时取最新 `master`。没有变化就跳过提交。若前一次漏跑，下一次独立下载并校验。失败时在 [Actions](https://github.com/shilianmalaxiangguo/ACL4SSR/actions) 查看失败阶段和日志。每天北京时间 07:17 的[只读巡检](../.github/workflows/check-rule-schedules.yml) 逐项检查最近 30 小时的成功定时记录，手动运行不计入。查询失败或缺少成功记录都会报错。GitHub 可能延迟或漏发定时事件，也可能在公开仓库 60 天没有活动后暂停计划任务。巡检本身也依赖 GitHub 调度，全部停用时需在 Actions 中重新启用。
 
 2027-01-01 检查时，`elianokk/Shunt_Rules` 的 AI、Twitter、Claude 三个旧地址均返回 HTTP 404。新链接保留 `AI_Rules`、`Twitter`、`Claude` 三个规则集标识。原作者新仓库的 `AI.lsr` 用于国内 AI，国际 AI 使用 `AI%20Intl.lsr`。两端都使用纯文本规则，Mihomo 按 `classical` 和 `text` 读取，Loon 按 `[Remote Rule]` 读取。
 

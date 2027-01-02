@@ -15,13 +15,13 @@ Mihomo 从本仓库 `master` 上的五个固定地址读取 `classical` 文本�
 
 ## 同步和失败处理
 
-[同步个人 AI 和 Twitter 规则](../../.github/workflows/sync-personal-rules.yml) 在本 fork 默认分支 `master` 上运行。计划时间为每日 UTC 04:37（北京时间 12:37），GitHub 可能排队延迟。也可在 [Actions](https://github.com/shilianmalaxiangguo/ACL4SSR/actions/workflows/sync-personal-rules.yml) 选择 `master` 并点击 **Run workflow**。工作流只向该任务授权 `contents: write`，使用临时 `GITHUB_TOKEN`，不需要个人令牌或面板权限。
+[同步个人 AI 和 Twitter 规则](../../.github/workflows/sync-personal-rules.yml) 在本 fork 默认分支 `master` 上运行。计划时间为每天 UTC 04:37 和 12:37（北京时间 12:37 和 20:37）。两次都独立检查，第一轮延迟、漏跑或失败不影响第二轮。也可在 [Actions](https://github.com/shilianmalaxiangguo/ACL4SSR/actions/workflows/sync-personal-rules.yml) 选择 `master` 并点击 **Run workflow**。工作流只向该任务授权 `contents: write`，使用临时 `GITHUB_TOKEN`，不需要个人令牌或面板权限。
 
 1. 检查 INI 构建出的模板与仓库版本一致。逐份下载八个上游，拒绝跳转、异常状态、截断、二进制、超过 512 KiB 或不符合预期的内容。短暂网络错误最多尝试三次。
 2. 逐个来源检查格式、最低去重条数、关键域名及匹配类型。限制关键词、共享域名和 IP 范围。已发布快照中新增 IP 段、删除超出原条数的 1/5（至少容许 1 条）或新增超出 1/3（至少容许 3 条）时，暂停整批发布。
 3. 用候选清单检查核心域名、常用 AI 服务、Twitter 和其他服务的分流。工作流只做静态匹配回归，完整内核验证另行运行。任何步骤失败均不推送。内容无变化时跳过提交，有变化时仅提交五份清单中发生变化的文件。推送发生冲突时不强推。
 
-失败时查看 Actions 日志中的来源路径和失败原因。短暂故障可以重跑。若原地址已失效，核对替代来源、授权及回归结果后修改 `SOURCES`。如遇大规模合法变动，可在独立目录生成一份待审结果，比较规则差异并检查新 IP 段，确认后再更新基线。不要直接清空已发布的清单。
+失败时，Actions 摘要会标出失败阶段并链接到运行日志。GitHub 将[定时任务通知](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)发给最后修改计划表达式的用户，送达渠道取决于[个人通知设置](https://github.com/settings/notifications)中的 Actions 选项。每天北京时间 07:17 的[只读巡检](../../.github/workflows/check-rule-schedules.yml)还会检查两条任务在过去 30 小时内各有成功的 `schedule` 记录，手动运行无法掩盖漏跑。短暂故障可等待下一轮检查，或在 `master` 上重新运行。若原地址已失效，核对替代来源、授权及回归结果后修改 `SOURCES`。如遇大规模合法变动，可在独立目录生成一份待审结果，比较规则差异并检查新 IP 段，确认后再更新基线。不要直接清空已发布的清单。
 
 在仓库根目录使用 Python 3.12，模板测试需要 PyYAML。`--check` 只报告变化，不写文件。
 

@@ -2,8 +2,19 @@
 import base64
 import re
 import os
-import sys
+import time
 from glob import glob
+from http.client import HTTPException
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import HTTPRedirectHandler, build_opener
+
+MAX_BYTES = 1024 * 1024
+REQUIRED_DOMAINS = {'google.com', 'youtube.com', 'facebook.com', 'github.com',
+                    'twitter.com', 'x.com', 'telegram.org', 'wikipedia.org'}
+LABEL = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+DOMAIN = re.compile(rf'(?:{LABEL}\.)+[a-z][a-z0-9-]{{0,61}}[a-z0-9]', re.ASCII | re.I)
+
 
 def is_ip(s):
     if not s:
@@ -75,14 +86,56 @@ def normalize_ip_for_clash(ip_rule):
         return ip_rule + '/32'
     return None
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def fetch_gfwlist(url="https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"):
-    try:
-        import urllib.request
-        with urllib.request.urlopen(url) as response:
-            return response.read().decode('utf-8')
-    except Exception as e:
-        print(f"Error fetching GFWList: {e}")
-        sys.exit(1)
+    opener = build_opener(NoRedirect)
+    for attempt in range(3):
+        try:
+            with opener.open(url, timeout=20) as response:
+                if response.status != 200:
+                    raise ValueError(f'Unexpected HTTP status {response.status}')
+                data = response.read(MAX_BYTES + 1)
+                if len(data) > MAX_BYTES:
+                    raise ValueError('GFWList exceeds size limit')
+                size = response.getheader('Content-Length')
+                if size is not None and len(data) != int(size):
+                    raise HTTPException('Truncated GFWList response')
+                # The published source is Base64. Never parse an HTML error page as a list.
+                decoded = base64.b64decode(b''.join(data.split()), validate=True).decode('utf-8-sig')
+                if not decoded.startswith('[AutoProxy ') or '\x00' in decoded:
+                    raise ValueError('Invalid AutoProxy data')
+                return decoded
+        except HTTPError as exc:
+            exc.close()
+            if attempt == 2 or exc.code not in (408, 429, 500, 502, 503, 504):
+                raise
+        except (OSError, HTTPException):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
+
+
+def validate_gfwlist(blacklist, whitelist, blocked_ips, allowed_ips, directory=Path('Clash/Ruleset')):
+    blocked, allowed = set(blacklist), set(whitelist)
+    if len(blocked) < 4000 or len(allowed) < 20 or not REQUIRED_DOMAINS <= blocked:
+        raise ValueError('Incomplete GFWList or missing core domains')
+    if blocked_ips or allowed_ips:
+        raise ValueError('Upstream IP rules require review')
+    for name, domains in [('ProxyGFWlist', blocked), ('UnBan', allowed)]:
+        lines = (directory / (name + '.list')).read_text(encoding='utf-8').splitlines()
+        old = {line.split(',', 1)[1] for line in lines if line.startswith('DOMAIN-SUFFIX,')}
+        added, removed = domains - old, old - domains
+        # UnBan also contains local exceptions and is merged after this check.
+        if len(added) > len(old) // 5 or (name == 'ProxyGFWlist' and len(removed) > len(old) // 10):
+            raise ValueError(f'{name}: unusual change (+{len(added)} -{len(removed)})')
+        # Keep historical patterns, but require review of new wildcards and single labels.
+        if any(len(value) > 253 or not DOMAIN.fullmatch(value) for value in added):
+            raise ValueError(f'{name}: invalid or broad new domain, review upstream')
+        print(f'{name}: {len(domains)} unique upstream domains, {len(added)} new')
 
 def extract_domain_from_url(url):
     url = url.strip()
@@ -103,10 +156,12 @@ def parse_gfwlist(content):
     ip_blacklist = []
     ip_whitelist = []
 
-    try:
-        decoded = base64.b64decode(content).decode('utf-8')
-    except:
-        decoded = content
+    decoded = content
+    if not content.startswith('[AutoProxy '):
+        try:
+            decoded = base64.b64decode(''.join(content.split()), validate=True).decode('utf-8')
+        except ValueError:
+            pass  # Also support plain text rule snippets for local callers.
 
     for line in decoded.split('\n'):
         line = line.strip()
@@ -259,9 +314,8 @@ def split_yaml_file(filepath):
                     domains.append((rule_type, rule_value.strip()))
                 elif is_ip_rule_type(rule_type):
                     ips.append((rule_type, rule_value.strip()))
-    except Exception as e:
-        print(f"Warning: Failed to read {filepath}: {e}")
-        return
+    except (OSError, UnicodeError) as exc:
+        raise ValueError(f'Failed to read {filepath}') from exc
 
     base_name = os.path.splitext(filepath)[0]
     if domains:
@@ -292,9 +346,8 @@ def split_list_file(filepath):
                     domains.append((rule_type, rule_value.strip()))
                 elif is_ip_rule_type(rule_type):
                     ips.append((rule_type, rule_value.strip()))
-    except Exception as e:
-        print(f"Warning: Failed to read {filepath}: {e}")
-        return
+    except (OSError, UnicodeError) as exc:
+        raise ValueError(f'Failed to read {filepath}') from exc
 
     base_name = os.path.splitext(filepath)[0]
     if domains:
@@ -401,6 +454,7 @@ def main():
 
     print("Parsing GFWList...")
     domain_blacklist, domain_whitelist, ip_blacklist, ip_whitelist = parse_gfwlist(content)
+    validate_gfwlist(domain_blacklist, domain_whitelist, ip_blacklist, ip_whitelist)
 
     print(f"Domain blacklist entries: {len(domain_blacklist)}")
     print(f"Domain whitelist entries: {len(domain_whitelist)}")
