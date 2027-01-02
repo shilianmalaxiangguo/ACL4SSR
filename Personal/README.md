@@ -19,7 +19,7 @@
 
 ## 分组与默认值
 
-Mihomo 模板有 30 个组（29 个手动选择组和 1 个刷帖回落组）、39 个远程规则源和 133 条匹配规则。Loon 候选模板额外引用一份中国 IP 列表。
+Mihomo 模板有 30 个组（29 个手动选择组和 1 个刷帖回落组）、39 个远程规则源和 194 条匹配规则。Loon 候选模板额外引用一份中国 IP 列表。
 
 - 香港、美国、日本：沿用上游已有地区组，调整名称匹配；仅保留现有三地。
 - 节点选择：默认香港。
@@ -95,7 +95,17 @@ python -I -B -m unittest discover -s Personal -p "test_*.py" -v
 
 Loon 使用独立 DNS 配置和文本远程规则。候选模板将 ACL4SSR `ChinaIp.list` 放在远程列表末尾，Mihomo 的最后一条中国 IP 规则使用 GEOIP。两端共用 AI、Twitter 和 Claude 等规则源。Loon 的本地规则和远程规则优先级、`DOMAIN-REGEX`、刷帖 `fallback` 参数、NameRegexFilter、节点注入及 REALITY/Vision 连接仍需在设备上验证。若客户端只显示 `Available`，或 AI 规则直接指向 `US`，请核对是否加载了另一份精简配置。
 
-## 本轮验证（2027-01-01）
+## AI 分流验证（2027-01-02）
+
+相较 `3a8f01a`，内置 61 条 AI 规则，保留其余规则的顺序、分组、DNS、缓存地址和币安日本分流。更新客户端订阅才能取得新增的内联规则。另有两份自动快照[收窄了关键词及支付和错误上报域名](rules/README.md)，可随客户端规则刷新单独生效。
+
+- 依据 [Claude Code](https://code.claude.com/docs/en/network-config#network-access-requirements)、[Claude Desktop](https://code.claude.com/docs/en/desktop#network-access-requirements) 和 [OpenAI](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps) 的网络要求，补充实时预览、MCP 组件、语音和静态资源。共享的 GitHub、npm、Google 存储沿用原分流。共享的验证主机、Auth0、Intercom 仍可能被不同应用使用。
+- 参照 [Cursor](https://docs.grok.com/build/agents-window/enterprise/network-configuration)、[Copilot](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference) 与 [Kiro](https://kiro.dev/docs/privacy-and-security/firewalls/) 的网络清单，区分专用登录、文件、代码匹配和实时连接。S3 和 Azure Blob 只加入指定主机。
+- [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html)、[Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws)、[Vertex AI](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations)、[Azure OpenAI](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/switching-endpoints) 和 [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry) 使用专用后缀、主机或限定格式的区域域名。自定义网关实际访问的主机可能不同。
+- 使用真实规则快照和回环模拟节点做对照。原版 101 个 AI 测试地址中 14 个未命中 AI 组，38 个对照中 11 个被误分。新版两类均全部通过。样本包含用于测试域名边界的模拟主机。
+- Mihomo 1.19.29、1.19.36 分别通过 310 项正常匹配检查。模拟 39 个规则源全部返回 404 且无缓存时，美国、日本两次选择各通过 185 项检查，包含 111 个 AI 测试地址。测试只核对规则与策略组，未登录账号或测量真实节点出口。
+
+## 历史验证（2027-01-01）
 
 - 币安规则基于 `8ea2db1` 增补。原有规则顺序、策略组、DNS 和 39 个远程规则集均未改变。Mihomo 隔离实例通过 198 项检查，其中 36 项检查币安相关域名。切换普通代理和组内日本节点后，13 个币安主机在两次检查中均跟随日本组。模拟所有远程规则无缓存且返回 404 时，币安的 36 项仍命中日本组。未登录真实账户。
 

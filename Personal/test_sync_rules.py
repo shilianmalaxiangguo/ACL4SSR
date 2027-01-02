@@ -77,6 +77,26 @@ class RuleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'distinct rules'):
             sync.parse('DOMAIN,a.com\nDOMAIN,A.COM', sync.Source('sample', 2, ()), 'AI')
 
+    def test_ai_keywords_and_shared_domains_are_narrowed_on_every_refresh(self):
+        source = sync.Source('sample', 1, (), ('claude', 'anthropic', 'antigravity', 'openai'))
+        original = '''DOMAIN-KEYWORD,claude
+DOMAIN-KEYWORD,anthropic
+DOMAIN-KEYWORD,antigravity
+DOMAIN-KEYWORD,openai
+DOMAIN-SUFFIX,Stripe.com
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,claude.ai'''
+        self.assertEqual(sync.parse(original, source, 'AI'), {
+            'DOMAIN-SUFFIX,claude.ai', 'DOMAIN-SUFFIX,openai.azure.com', 'DOMAIN,js.stripe.com',
+            'DOMAIN,o207216.ingest.sentry.io', 'DOMAIN,o33249.ingest.sentry.io',
+        })
+        with self.assertRaises(ValueError):
+            sync.parse('DOMAIN-KEYWORD,openai', sync.Source('other', 1, ()), 'AI_Rules')
+        for suffix in ('blob.core.windows.net', 'webpubsub.azure.com', 'api.aws', 's3.amazonaws.com',
+                       'clients.google.com', 'usercontent.goog', 'githubusercontent.com'):
+            with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                sync.parse(f'DOMAIN-SUFFIX,{suffix}', source, 'AI')
+
     def test_required_suffix_cannot_shrink_to_exact_name(self):
         source = sync.SOURCES['Claude'][0]
         for line in ('DOMAIN,anthropic.com', 'DOMAIN-SUFFIX,other.example'):

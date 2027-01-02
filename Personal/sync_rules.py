@@ -60,6 +60,19 @@ PROTECTED = {
     'apple.com', 'microsoft.com', 'bing.com', 'azure.com', 'youtube.com', 'youtu.be', 'ytimg.com',
     'googlevideo.com', 'cloudflare.com', 'cloudfront.net', 'amazonaws.com', 'qq.com', 'baidu.com',
     'com.cn', 'co.uk', 'co.jp', 'com.au', 'pages.dev', 'vercel.app', 'local', 'localhost',
+    'api.aws', 's3.amazonaws.com', 'windows.net', 'core.windows.net', 'blob.core.windows.net',
+    'webpubsub.azure.com', 'azureedge.net', 'cloud.microsoft', 'clients.google.com',
+    'clients6.google.com', 'usercontent.goog', 'google.dev', 'livekit.cloud',
+}
+# Validate the original entries first. These known upstream shortcuts would route
+# unrelated names, payment requests and error reports through the AI group.
+AI_REPLACEMENTS = {
+    'DOMAIN-KEYWORD,claude': (),
+    'DOMAIN-KEYWORD,anthropic': (),
+    'DOMAIN-KEYWORD,antigravity': (),
+    'DOMAIN-KEYWORD,openai': ('DOMAIN-SUFFIX,openai.azure.com',),
+    'DOMAIN-SUFFIX,stripe.com': ('DOMAIN,js.stripe.com',),
+    'DOMAIN-SUFFIX,sentry.io': ('DOMAIN,o207216.ingest.sentry.io', 'DOMAIN,o33249.ingest.sentry.io'),
 }
 TWITTER = ('twitter.com', 'x.com', 't.co', 'twimg.com')
 # Let the original general rules decide these CDN endpoints even if AI Intl lists them.
@@ -130,6 +143,10 @@ def parse(text: str, source: Source, name: str) -> set[str]:
     required.update(f'DOMAIN,{host}' for host in source.exact)
     if required - rules:
         raise ValueError(f'missing required rules: {sorted(required - rules)}')
+    if name != 'Twitter':
+        rules = {item for rule in rules for item in AI_REPLACEMENTS.get(rule, (rule,))}
+        if len(rules) < source.minimum:
+            raise ValueError(f'only {len(rules)} distinct rules after filtering, need at least {source.minimum}')
     return rules
 
 

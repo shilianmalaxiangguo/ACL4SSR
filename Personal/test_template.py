@@ -43,7 +43,7 @@ class TemplateTests(unittest.TestCase):
             if kind == 'RULE-SET':
                 if value == 'UnBan':
                     return None
-                if offline and value != 'Twitter':
+                if offline:
                     continue
                 if any(matches(host, *entry) for entry in self.snapshots.get(value, ())):
                     return policy
@@ -82,6 +82,43 @@ class TemplateTests(unittest.TestCase):
         for host in hosts.split():
             with self.subTest(host=host):
                 self.assertEqual(self.first_match(host), AI)
+                self.assertEqual(self.first_match(host, offline=True), AI)
+
+    def test_ai_app_and_model_hosts_before_all_remote_rules(self):
+        hosts = '''abc.livepreview.claude.app demo.claudemcpcontent.com app.claudemcpclient.com
+                   demo.claudepages.dev claude.site anthropic.auth0.com aws-external-anthropic.us-east-1.api.aws
+                   resource.services.ai.azure.com sample.openai.azure.com ws.chatgpt.com files.oaiusercontent.com
+                   cdn.openaimerge.com api.oaistatsig.com chatgpt.livekit.cloud openai-api.arkoselabs.com
+                   aiplatform.googleapis.com asia-northeast1-aiplatform.googleapis.com eu-aiplatform.googleapis.com
+                   europe-west10-aiplatform.googleapis.com aiplatform.eu.rep.googleapis.com aiplatform.mtls.googleapis.com
+                   bedrock-runtime.us-east-1.amazonaws.com bedrock-runtime-fips.us-west-2.amazonaws.com
+                   bedrock-mantle.us-east-1.api.aws geminiweb-pa.clients6.google.com daily-cloudcode-pa.googleapis.com
+                   cloudaicompanion.googleapis.com antigravity.static.usercontent.goog notebooklm-pa.googleapis.com
+                   copilot-telemetry.githubusercontent.com origin-tracker.githubusercontent.com copilot-reports.github.com
+                   copilotprodattachments.blob.core.windows.net production-copilot-host.webpubsub.azure.com
+                   production-copilot-host-centralus-02.webpubsub.azure.com copilot.cloud.microsoft cursor-cdn.com
+                   abc.us.cursorvm.com cursor.blob.core.windows.net anysphere-binaries.s3.us-east-1.amazonaws.com
+                   agent-stores.s3.us-east-1.amazonaws.com agent-stores.s3.amazonaws.com accounts.spacexsi.com
+                   runtime.eu-central-1.kiro.dev q.us-east-1.amazonaws.com q.eu-central-1.amazonaws.com'''
+        for host in hosts.split():
+            with self.subTest(host=host):
+                self.assertEqual(self.first_match(host), AI)
+                self.assertEqual(self.first_match(host, offline=True), AI)
+
+    def test_similar_names_and_other_cloud_tenants_are_not_ai(self):
+        controls = '''demo.livepreview.claude.app.example.org claude-notes.example.com www.anthropics.example.org
+                      docs-openai.example.org antigravity-game.example.com unrelated-openai.azure.com
+                      another.ingest.sentry.io docs.sentry.io api.stripe.com dashboard.stripe.com checkout.stripe.com
+                      not-aiplatform.googleapis.com accounts.google.com oauth2.googleapis.com sts.us-east-1.amazonaws.com
+                      bedrock-runtime.us-east-1.amazonaws.com.example.org bedrock-runtime.example.amazonaws.com
+                      q.us-east-1.amazonaws.com.example.org another.s3.us-east-1.amazonaws.com
+                      other.blob.core.windows.net ordinary.webpubsub.azure.com production-copilot-host.webpubsub.azure.com.example.org
+                      example.api.aws uploads.github.com login.microsoftonline.com'''
+        for host in controls.split():
+            with self.subTest(host=host):
+                self.assertIsNone(self.first_match(host))
+        for host in ('js.stripe.com', 'o207216.ingest.sentry.io', 'o33249.ingest.sentry.io'):
+            self.assertEqual(self.first_match(host), AI)
 
     def test_claude_without_remote_ai(self):
         hosts = '''api.anthropic.com claude.ai claude.com platform.claude.com sso.claude.com hcaptcha.com
